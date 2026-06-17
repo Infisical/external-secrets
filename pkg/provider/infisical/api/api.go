@@ -60,14 +60,15 @@ func NewAPIClient(baseURL string) (*InfisicalClient, error) {
 	return api, nil
 }
 
-func (a *InfisicalClient) SetTokenViaMachineIdentity(clientID, clientSecret string) error {
+func (a *InfisicalClient) SetTokenViaMachineIdentity(clientID, clientSecret, organizationSlug string) error {
 	if a.token != "" {
 		return nil
 	}
 
 	loginResponse, err := a.MachineIdentityLoginViaUniversalAuth(MachineIdentityUniversalAuthLoginRequest{
-		ClientID:     clientID,
-		ClientSecret: clientSecret,
+		ClientID:         clientID,
+		ClientSecret:     clientSecret,
+		OrganizationSlug: organizationSlug,
 	})
 	if err != nil {
 		return err

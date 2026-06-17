@@ -26,8 +26,9 @@ type MachineIdentityDetailsResponse struct {
 }
 
 type MachineIdentityUniversalAuthLoginRequest struct {
-	ClientID     string `json:"clientId"`
-	ClientSecret string `json:"clientSecret"`
+	ClientID         string `json:"clientId"`
+	ClientSecret     string `json:"clientSecret"`
+	OrganizationSlug string `json:"organizationSlug,omitempty"`
 }
 
 type RevokeMachineIdentityAccessTokenRequest struct {

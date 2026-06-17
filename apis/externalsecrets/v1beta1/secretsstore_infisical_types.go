@@ -50,4 +50,8 @@ type InfisicalProvider struct {
 	// +kubebuilder:default="https://app.infisical.com/api"
 	// +optional
 	HostAPI string `json:"hostAPI,omitempty"`
+	// OrganizationSlug is the slug of the organization to authenticate with.
+	// Required when the machine identity has access to multiple organizations (e.g. sub-organizations).
+	// +optional
+	OrganizationSlug string `json:"organizationSlug,omitempty"`
 }
